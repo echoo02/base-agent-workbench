@@ -11,6 +11,7 @@ const OWNER = "0x2222222222222222222222222222222222222222";
 const SPENDER = "0x3333333333333333333333333333333333333333";
 const RPC_URL = "https://mainnet.base.org";
 const uint256 = (value) => `0x${BigInt(value).toString(16).padStart(64, "0")}`;
+const quantity = (value) => `0x${BigInt(value).toString(16)}`;
 
 function mockFetch({ chainId = "0x2105", decimals = 6, balance = 25_000_000n, allowance = 20_000_000n, native = 1_000_000_000_000_000n } = {}) {
   const calls = [];
@@ -19,7 +20,7 @@ function mockFetch({ chainId = "0x2105", decimals = 6, balance = 25_000_000n, al
     calls.push(request);
     let result;
     if (request.method === "eth_chainId") result = chainId;
-    else if (request.method === "eth_getBalance") result = uint256(native);
+    else if (request.method === "eth_getBalance") result = quantity(native);
     else if (request.method === "eth_call" && request.params[0].data === "0x313ce567") result = uint256(decimals);
     else if (request.method === "eth_call" && request.params[0].data.startsWith("0x70a08231")) result = uint256(balance);
     else if (request.method === "eth_call" && request.params[0].data.startsWith("0xdd62ed3e")) result = uint256(allowance);
@@ -72,6 +73,36 @@ test("reports insufficient token balance and allowance independently", async () 
   assert.equal(result.sufficientBalance, false);
   assert.equal(result.sufficientAllowance, false);
   assert.equal(result.ready, false);
+});
+
+test("accepts canonical eth_getBalance quantities, including zero", async () => {
+  const { fetchImpl } = mockFetch({ native: 0n });
+  const result = await checkBaseUsdcPayment({
+    rpcUrl: RPC_URL, chainId: 8453, tokenAddress: TOKEN,
+    ownerAddress: OWNER, spenderAddress: SPENDER, amount: "1", fetchImpl,
+  });
+  assert.equal(result.nativeBalanceWei, "0");
+});
+
+test("rejects malformed eth_getBalance quantities", async () => {
+  const base = mockFetch();
+  const fetchImpl = async (_url, options) => {
+    const request = JSON.parse(options.body);
+    if (request.method === "eth_getBalance") {
+      return {
+        ok: true, status: 200,
+        json: async () => ({ jsonrpc: "2.0", id: request.id, result: "0x00" }),
+      };
+    }
+    return base.fetchImpl(_url, options);
+  };
+  await assert.rejects(
+    checkBaseUsdcPayment({
+      rpcUrl: RPC_URL, chainId: 8453, tokenAddress: TOKEN,
+      ownerAddress: OWNER, spenderAddress: SPENDER, amount: "1", fetchImpl,
+    }),
+    /canonical hex quantity/,
+  );
 });
 
 test("verifies Base Sepolia chain before reading balances", async () => {
