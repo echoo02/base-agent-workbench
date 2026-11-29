@@ -22,6 +22,17 @@ function decodeUint256(value, label) {
   return BigInt(value);
 }
 
+function decodeRpcQuantity(value, label) {
+  if (
+    typeof value !== "string"
+    || !/^0x(?:0|[1-9a-f][0-9a-f]*)$/i.test(value)
+    || value.length > 66
+  ) {
+    throw new Error(`Invalid ${label} response: expected a canonical hex quantity`);
+  }
+  return BigInt(value);
+}
+
 export function parseTokenAmount(value, decimals) {
   if (typeof value !== "string" || !/^\d+(?:\.\d+)?$/.test(value)) {
     throw new TypeError("amount must be a positive decimal string without signs or exponent notation");
@@ -127,7 +138,7 @@ export async function checkBaseUsdcPayment({
   const required = parseTokenAmount(amount, decimals);
   const balance = decodeUint256(rawBalance, "balanceOf");
   const allowance = decodeUint256(rawAllowance, "allowance");
-  const nativeBalance = decodeUint256(rawNativeBalance, "native balance");
+  const nativeBalance = decodeRpcQuantity(rawNativeBalance, "native balance");
 
   return {
     chainId: Number(chainId),
