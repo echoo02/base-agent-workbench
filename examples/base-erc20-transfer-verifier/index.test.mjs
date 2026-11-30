@@ -5,9 +5,9 @@ import {
   verifyBaseErc20Transfer,
 } from "./index.mjs";
 
-const token = "0x1111111111111111111111111111111111111111";
-const from = "0x2222222222222222222222222222222222222222";
-const to = "0x3333333333333333333333333333333333333333";
+const token = "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+const from = "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+const to = "0xcccccccccccccccccccccccccccccccccccccccc";
 const txHash = `0x${"a".repeat(64)}`;
 const amountRaw = "1250000";
 
