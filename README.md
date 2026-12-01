@@ -37,6 +37,7 @@ cd base-agent-workbench
 - [Base USDC payment preflight](examples/base-usdc-payment-preflight/README.md) — check an agent wallet's token balance and spender allowance before a payment.
 - [Base ERC-20 allowance inspector](examples/base-erc20-allowance/README.md) — inspect an owner's token approval for a spender using read-only RPC calls.
 - [Base transaction nonce inspector](examples/base-nonce-inspector/README.md) — compare an account's latest and pending transaction nonces before an agent prepares another transaction.
+- [Base total transaction fee estimator](examples/base-total-fee-estimator/README.md) — estimate L2 execution, L1 data, and operator fee components before a transaction is submitted.
 
 ## Contributing
 
