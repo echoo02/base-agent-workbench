@@ -5,7 +5,7 @@ const SUPPORTED_CHAIN_IDS = new Set([8453n, 84532n]);
 
 function toQuantity(value, label) {
   if (typeof value !== 'string' || !/^0x[0-9a-fA-F]+$/.test(value)) {
-    throw new Error(`Invalid ${label} returned by RPC`);
+    throw new Error(\`Invalid \${label} returned by RPC\`);
   }
   return BigInt(value);
 }
@@ -16,7 +16,7 @@ function encodeUint256(value) {
 
 function decodeUint256(value, label) {
   if (typeof value !== 'string' || !/^0x[0-9a-fA-F]{64}$/.test(value)) {
-    throw new Error(`Invalid ${label} response from GasPriceOracle`);
+    throw new Error(\`Invalid \${label} response from GasPriceOracle\`);
   }
   return BigInt(value);
 }
@@ -27,7 +27,7 @@ function validateTransaction(transaction) {
   }
   const allowed = new Set(['from', 'to', 'data', 'value', 'gas', 'gasPrice', 'maxFeePerGas', 'maxPriorityFeePerGas', 'nonce', 'type', 'accessList']);
   for (const key of Object.keys(transaction)) {
-    if (!allowed.has(key)) throw new TypeError(`Unsupported transaction field: ${key}`);
+    if (!allowed.has(key)) throw new TypeError(\`Unsupported transaction field: \${key}\`);
   }
   if (transaction.from !== undefined && !/^0x[0-9a-fA-F]{40}$/.test(transaction.from)) {
     throw new TypeError('transaction.from must be a 20-byte hex address');
@@ -42,7 +42,7 @@ function validateTransaction(transaction) {
 }
 
 export async function estimateBaseTotalFee({ rpcUrl, transaction, unsignedTxSizeBytes, fetchImpl = fetch }) {
-  if (typeof rpcUrl !== 'string' || !/^https?:\\/\\//i.test(rpcUrl)) {
+  if (typeof rpcUrl !== 'string' || !/^https?:\/\//i.test(rpcUrl)) {
     throw new TypeError('rpcUrl must be an HTTP(S) URL');
   }
   validateTransaction(transaction);
@@ -61,19 +61,19 @@ export async function estimateBaseTotalFee({ rpcUrl, transaction, unsignedTxSize
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ jsonrpc: '2.0', id, method, params }),
     });
-    if (!response || !response.ok) throw new Error(`${method} HTTP request failed`);
+    if (!response || !response.ok) throw new Error(\`\${method} HTTP request failed\`);
     const payload = await response.json();
     if (!payload || payload.jsonrpc !== '2.0' || payload.id !== id) {
-      throw new Error(`${method} returned an invalid JSON-RPC response`);
+      throw new Error(\`\${method} returned an invalid JSON-RPC response\`);
     }
-    if (payload.error) throw new Error(`${method} failed: ${payload.error.message || 'JSON-RPC error'}`);
-    if (!Object.hasOwn(payload, 'result')) throw new Error(`${method} response is missing result`);
+    if (payload.error) throw new Error(\`\${method} failed: \${payload.error.message || 'JSON-RPC error'}\`);
+    if (!Object.hasOwn(payload, 'result')) throw new Error(\`\${method} response is missing result\`);
     return payload.result;
   }
 
   const chainId = toQuantity(await rpc('eth_chainId', []), 'chain ID');
   if (!SUPPORTED_CHAIN_IDS.has(chainId)) {
-    throw new Error(`Unsupported chain ID ${chainId}; expected Base Mainnet (8453) or Base Sepolia (84532)`);
+    throw new Error(\`Unsupported chain ID \${chainId}; expected Base Mainnet (8453) or Base Sepolia (84532)\`);
   }
 
   const [gasLimitHex, block, priorityFeeHex] = await Promise.all([
