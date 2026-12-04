@@ -5,9 +5,9 @@ function parseWei(value, label) {
   } else if (typeof value === 'string' && (/^(0|[1-9][0-9]*)$/.test(value) || /^0x[0-9a-fA-F]+$/.test(value))) {
     parsed = BigInt(value);
   } else {
-    throw new TypeError(\`\${label} must be a bigint, decimal wei string, or 0x-prefixed hex quantity\`);
+    throw new TypeError(`${label} must be a bigint, decimal wei string, or 0x-prefixed hex quantity`);
   }
-  if (parsed < 0n) throw new RangeError(\`\${label} cannot be negative\`);
+  if (parsed < 0n) throw new RangeError(`${label} cannot be negative`);
   return parsed;
 }
 
@@ -16,7 +16,7 @@ function ceilDivide(numerator, denominator) {
 }
 
 function toRpcQuantity(value) {
-  return \`0x\${value.toString(16)}\`;
+  return `0x${value.toString(16)}`;
 }
 
 /**
