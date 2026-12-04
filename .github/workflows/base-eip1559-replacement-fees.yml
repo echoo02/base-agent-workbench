@@ -1,0 +1,22 @@
+name: Base EIP-1559 replacement fee tests
+
+on:
+  push:
+    paths:
+      - "examples/base-eip1559-replacement-fees/**"
+      - ".github/workflows/base-eip1559-replacement-fees.yml"
+  pull_request:
+    paths:
+      - "examples/base-eip1559-replacement-fees/**"
+      - ".github/workflows/base-eip1559-replacement-fees.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run replacement fee calculator tests
+        run: node --test examples/base-eip1559-replacement-fees/index.test.mjs
