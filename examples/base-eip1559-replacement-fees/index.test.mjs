@@ -49,7 +49,7 @@ test('rejects a priority fee greater than the original max fee', () => {
 });
 
 test('rejects invalid fee values and bump percentages', () => {
-  assert.throws(() => calculateReplacementFees({ maxFeePerGasWei: '-1', maxPriorityFeePerGasWei: '0' }), /cannot be negative/);
+  assert.throws(() => calculateReplacementFees({ maxFeePerGasWei: -1n, maxPriorityFeePerGasWei: '0' }), /cannot be negative/);
   assert.throws(() => calculateReplacementFees({
     maxFeePerGasWei: '100', maxPriorityFeePerGasWei: '10', bumpPercent: 0,
   }), /bumpPercent/);
@@ -63,5 +63,5 @@ test('preserves precision above Number.MAX_SAFE_INTEGER', () => {
     maxFeePerGasWei: '9007199254740993', maxPriorityFeePerGasWei: '900719925474099', bumpPercent: 10,
   });
   assert.equal(result.maxFeePerGasWei, '9907919180215093');
-  assert.equal(result.maxPriorityFeePerGasWei, '990791918021009');
+  assert.equal(result.maxPriorityFeePerGasWei, '990791918021509');
 });
