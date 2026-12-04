@@ -3,7 +3,6 @@
 A community-driven repository for experimenting with AI agents on the Base ecosystem.
 
 ## Purpose
-
 This repository is intended to help developers:
 
 - Build AI agents for Base
@@ -12,7 +11,6 @@ This repository is intended to help developers:
 - Improve developer onboarding
 
 ## Getting Started
-
 Clone the repository:
 
 ```bash
@@ -40,6 +38,7 @@ cd base-agent-workbench
 - [Base total transaction fee estimator](examples/base-total-fee-estimator/README.md) — estimate L2 execution, L1 data, and operator fee components before a transaction is submitted.
 - [Base ERC-20 approval calldata builder](examples/base-erc20-approve-calldata/README.md) — encode unsigned token approvals and zero-allowance revocations with exact uint256 arithmetic.
 - [Base EIP-1559 replacement fee calculator](examples/base-eip1559-replacement-fees/README.md) — calculate integer-safe replacement max-fee and priority-fee values for pending transactions.
+- [Base JSON-RPC batch client](examples/base-json-rpc-batch-client/README.md) — send multiple RPC requests in one HTTP round trip and safely match out-of-order responses.
 
 ## Contributing
 

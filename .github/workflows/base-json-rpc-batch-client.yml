@@ -1,0 +1,22 @@
+name: Base JSON-RPC batch client tests
+
+on:
+  push:
+    paths:
+      - "examples/base-json-rpc-batch-client/**"
+      - ".github/workflows/base-json-rpc-batch-client.yml"
+  pull_request:
+    paths:
+      - "examples/base-json-rpc-batch-client/**"
+      - ".github/workflows/base-json-rpc-batch-client.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Base JSON-RPC batch client tests
+        run: node --test examples/base-json-rpc-batch-client/index.test.mjs
