@@ -15,15 +15,15 @@ This repository is intended to help developers:
 
 Clone the repository:
 
-```bash
+~~~bash
 git clone https://github.com/echoo02/base-agent-workbench.git
-```
+~~~
 
 Move into the project:
 
-```bash
+~~~bash
 cd base-agent-workbench
-```
+~~~
 
 ## Guides
 
@@ -40,6 +40,7 @@ cd base-agent-workbench
 - [Base total transaction fee estimator](examples/base-total-fee-estimator/README.md) — estimate L2 execution, L1 data, and operator fee components before a transaction is submitted.
 - [Base ERC-20 approval calldata builder](examples/base-erc20-approve-calldata/README.md) — encode unsigned token approvals and zero-allowance revocations with exact uint256 arithmetic.
 - [Base EIP-1559 replacement fee calculator](examples/base-eip1559-replacement-fees/README.md) — calculate integer-safe replacement max-fee and priority-fee values for pending transactions.
+- [Base x402 payment policy guard](examples/base-x402-payment-policy-guard/README.md) — check x402 v2 payment requirements against explicit network, token, recipient, amount, and timeout policies before an agent selects a payment option.
 
 ## Contributing
 
