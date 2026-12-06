@@ -1,0 +1,22 @@
+name: Base Agent Transaction Preflight Tests
+
+on:
+  push:
+    paths:
+      - 'examples/base-agent-transaction-preflight/**'
+      - '.github/workflows/base-agent-transaction-preflight.yml'
+  pull_request:
+    paths:
+      - 'examples/base-agent-transaction-preflight/**'
+      - '.github/workflows/base-agent-transaction-preflight.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test examples/base-agent-transaction-preflight/index.test.mjs

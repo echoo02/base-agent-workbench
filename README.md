@@ -35,13 +35,16 @@ cd base-agent-workbench
 - [Base transaction receipt watcher](examples/base-receipt-watcher/README.md) — wait for a transaction receipt and confirmation depth without signing or broadcasting.
 - [Base ERC-20 transfer calldata builder](examples/base-erc20-transfer-calldata/README.md) — encode an unsigned token transfer request with exact integer arithmetic.
 - [Base USDC payment preflight](examples/base-usdc-payment-preflight/README.md) — check an agent wallet's token balance and spender allowance before a payment.
-- [Base ERC-20 token metadata reader](examples/base-erc20-token-metadata/README.md) — read and validate ERC-20 name, symbol, and decimals on Base Mainnet or Base Sepolia.\n- [Base ERC-20 allowance inspector](examples/base-erc20-allowance/README.md) — inspect an owner's token approval for a spender using read-only RPC calls.
+- [Base ERC-20 token metadata reader](examples/base-erc20-token-metadata/README.md) — read and validate ERC-20 name, symbol, and decimals on Base Mainnet or Base Sepolia.
+- [Base ERC-20 allowance inspector](examples/base-erc20-allowance/README.md) — inspect an owner's token approval for a spender using read-only RPC calls.
 - [Base transaction nonce inspector](examples/base-nonce-inspector/README.md) — compare an account's latest and pending transaction nonces before an agent prepares another transaction.
 - [Base total transaction fee estimator](examples/base-total-fee-estimator/README.md) — estimate L2 execution, L1 data, and operator fee components before a transaction is submitted.
 - [Base ERC-20 approval calldata builder](examples/base-erc20-approve-calldata/README.md) — encode unsigned token approvals and zero-allowance revocations with exact uint256 arithmetic.
 - [Base EIP-1559 replacement fee calculator](examples/base-eip1559-replacement-fees/README.md) — calculate integer-safe replacement max-fee and priority-fee values for pending transactions.
+- [Base post-quantum readiness scanner](examples/base-post-quantum-readiness/README.md) — inventory Solidity dependencies on classical ECDSA recovery and fixed signature formats ahead of Base's post-quantum transition.
+- [Base agent transaction preflight](examples/base-agent-transaction-preflight/README.md) — simulate an unsigned transaction, estimate gas, and apply a caller-defined gas ceiling before an agent requests authorization.
 
-- [Base post-quantum readiness scanner](examples/base-post-quantum-readiness/README.md) — inventory Solidity dependencies on classical ECDSA recovery and fixed signature formats ahead of Base's post-quantum transition.\n\n## Contributing
+## Contributing
 
 Contributions are welcome.
 
