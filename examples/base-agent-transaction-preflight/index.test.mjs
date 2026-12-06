@@ -14,7 +14,17 @@ function mockFetch({ chainId = '0x2105', callResult = '0x', gas = '0x5208', erro
   const fetchImpl = async (_url, options) => {
     const request = JSON.parse(options.body);
     calls.push(request);
-    if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
+    if (delay) {
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(resolve, delay);
+        options.signal?.addEventListener('abort', () => {
+          clearTimeout(timer);
+          const error = new Error('The operation was aborted');
+          error.name = 'AbortError';
+          reject(error);
+        }, { once: true });
+      });
+    }
     if (request.method === errorMethod) {
       return { ok: true, json: async () => ({ jsonrpc: '2.0', id: request.id, error: { code: 3, message: 'execution reverted' } }) };
     }
