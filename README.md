@@ -43,6 +43,7 @@ cd base-agent-workbench
 - [Base EIP-1559 replacement fee calculator](examples/base-eip1559-replacement-fees/README.md) — calculate integer-safe replacement max-fee and priority-fee values for pending transactions.
 - [Base post-quantum readiness scanner](examples/base-post-quantum-readiness/README.md) — inventory Solidity dependencies on classical ECDSA recovery and fixed signature formats ahead of Base's post-quantum transition.
 - [Base agent transaction preflight](examples/base-agent-transaction-preflight/README.md) — simulate an unsigned transaction, estimate gas, and apply a caller-defined gas ceiling before an agent requests authorization.
+- [Base agent RPC request governor](examples/base-agent-rpc-request-governor/README.md) — cap concurrent outbound RPC work and bound queued tasks in a Node.js agent process.
 
 ## Contributing
 
