@@ -44,6 +44,7 @@ cd base-agent-workbench
 - [Base post-quantum readiness scanner](examples/base-post-quantum-readiness/README.md) — inventory Solidity dependencies on classical ECDSA recovery and fixed signature formats ahead of Base's post-quantum transition.
 - [Base agent transaction preflight](examples/base-agent-transaction-preflight/README.md) — simulate an unsigned transaction, estimate gas, and apply a caller-defined gas ceiling before an agent requests authorization.
 - [Base agent RPC request governor](examples/base-agent-rpc-request-governor/README.md) — cap concurrent outbound RPC work and bound queued tasks in a Node.js agent process.
+- [Base RPC endpoint health probe](examples/base-rpc-endpoint-health-probe/README.md) — verify Base chain identity, latest block access, and ordered RPC-provider fallback.
 
 ## Contributing
 

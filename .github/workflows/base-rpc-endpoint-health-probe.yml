@@ -1,0 +1,21 @@
+name: Base RPC endpoint health probe tests
+
+on:
+  push:
+    paths:
+      - "examples/base-rpc-endpoint-health-probe/**"
+      - ".github/workflows/base-rpc-endpoint-health-probe.yml"
+  pull_request:
+    paths:
+      - "examples/base-rpc-endpoint-health-probe/**"
+      - ".github/workflows/base-rpc-endpoint-health-probe.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-rpc-endpoint-health-probe/index.test.mjs
