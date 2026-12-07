@@ -1,0 +1,21 @@
+name: Base agent RPC request governor tests
+
+on:
+  push:
+    paths:
+      - "examples/base-agent-rpc-request-governor/**"
+      - ".github/workflows/base-agent-rpc-request-governor.yml"
+  pull_request:
+    paths:
+      - "examples/base-agent-rpc-request-governor/**"
+      - ".github/workflows/base-agent-rpc-request-governor.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-agent-rpc-request-governor/index.test.mjs
