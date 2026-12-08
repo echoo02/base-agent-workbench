@@ -1,0 +1,21 @@
+name: Base agent RPC circuit breaker tests
+
+on:
+  push:
+    paths:
+      - "examples/base-agent-rpc-circuit-breaker/**"
+      - ".github/workflows/base-agent-rpc-circuit-breaker.yml"
+  pull_request:
+    paths:
+      - "examples/base-agent-rpc-circuit-breaker/**"
+      - ".github/workflows/base-agent-rpc-circuit-breaker.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-agent-rpc-circuit-breaker/index.test.mjs
