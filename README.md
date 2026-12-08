@@ -45,6 +45,7 @@ cd base-agent-workbench
 - [Base agent transaction preflight](examples/base-agent-transaction-preflight/README.md) — simulate an unsigned transaction, estimate gas, and apply a caller-defined gas ceiling before an agent requests authorization.
 - [Base agent RPC request governor](examples/base-agent-rpc-request-governor/README.md) — cap concurrent outbound RPC work and bound queued tasks in a Node.js agent process.
 - [Base RPC endpoint health probe](examples/base-rpc-endpoint-health-probe/README.md) — verify Base chain identity, latest block access, and ordered RPC-provider fallback.
+- [Base agent RPC circuit breaker](examples/base-agent-rpc-circuit-breaker/README.md) — stop repeated calls to an unhealthy RPC provider and allow a controlled recovery probe.
 
 ## Contributing
 
