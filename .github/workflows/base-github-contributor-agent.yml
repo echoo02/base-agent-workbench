@@ -48,12 +48,12 @@ jobs:
 
       - name: Generate and open a contribution pull request
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
-          OPENAI_API_KEY: \${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: \${{ vars.OPENAI_MODEL }}
-          GITHUB_REPOSITORY: \${{ github.repository }}
-          GITHUB_EVENT_NAME: \${{ github.event_name }}
-          ISSUE_NUMBER: \${{ github.event.issue.number || inputs.issue_number }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
         run: node examples/base-github-contributor-agent/index.mjs
 
   validate:
@@ -75,12 +75,20 @@ jobs:
           node-version: 24
 
       - name: Check whitespace errors
-        run: git diff --check HEAD^ HEAD
+        run: git diff --check origin/main...HEAD
 
       - name: Run changed example tests
         shell: bash
         run: |
-          files="$(git diff --name-only HEAD^ HEAD | grep -E '^examples/.+/index\\.test\\.mjs$' || true)"
+          files="$(git diff --name-only origin/main...HEAD | grep -E '^examples/.+/index[.]test[.]mjs || true)"
+          if [ -z "$files" ]; then
+            echo "No example test files changed."
+            exit 0
+          fi
+          while IFS= read -r file; do
+            node --test "$file"
+          done <<< "$files"
+ || true)"
           if [ -z "$files" ]; then
             echo "No example test files changed."
             exit 0
