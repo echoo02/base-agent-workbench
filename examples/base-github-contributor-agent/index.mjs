@@ -33,7 +33,7 @@ export function validateAgentOutput(value, existingPaths = new Set()) {
   const files = [];
   for (const file of value.files) {
     if (!file || typeof file.path !== "string" || typeof file.content !== "string") throw new Error("Each file needs a path and string content.");
-    const match = /^examples\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(README\.md|index\.mjs|index\.test\.mjs)$/.exec(file.path);
+    const match = new RegExp("^examples/([a-z0-9]+(?:-[a-z0-9]+)*)/(README[.]md|index[.]mjs|index[.]test[.]mjs)$").exec(file.path);
     if (!match) throw new Error("Generated paths must be inside examples/<slug>/.");
     if (slug && slug !== match[1]) throw new Error("All files must share one example directory.");
     slug = match[1];
@@ -152,7 +152,7 @@ async function main() {
   const repo = process.env.GITHUB_REPOSITORY;
   const issueNumber = process.env.ISSUE_NUMBER;
   if (!token || !apiKey || !model || !repo || !issueNumber) throw new Error("Missing required GitHub/OpenAI environment variables.");
-  if (!/^\\d+$/.test(issueNumber)) throw new Error("ISSUE_NUMBER must contain digits only.");
+  if (!/^[0-9]+$/.test(issueNumber)) throw new Error("ISSUE_NUMBER must contain digits only.");
   if (repo.toLowerCase() !== "echoo02/base-agent-workbench") throw new Error("This initial agent is restricted to echoo02/base-agent-workbench.");
 
   const issue = await github(API + "/repos/" + repo + "/issues/" + issueNumber, token);
