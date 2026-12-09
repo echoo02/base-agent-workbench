@@ -152,6 +152,7 @@ async function main() {
   const repo = process.env.GITHUB_REPOSITORY;
   const issueNumber = process.env.ISSUE_NUMBER;
   if (!token || !apiKey || !model || !repo || !issueNumber) throw new Error("Missing required GitHub/OpenAI environment variables.");
+  if (!/^\\d+$/.test(issueNumber)) throw new Error("ISSUE_NUMBER must contain digits only.");
   if (repo.toLowerCase() !== "echoo02/base-agent-workbench") throw new Error("This initial agent is restricted to echoo02/base-agent-workbench.");
 
   const issue = await github(API + "/repos/" + repo + "/issues/" + issueNumber, token);
@@ -215,6 +216,11 @@ async function main() {
     "--title", output.title, "--body", body
   ], { cwd: ROOT, encoding: "utf8", env: { ...process.env, GH_TOKEN: token } });
   console.log(pr.trim());
+  execFileSync("gh", [
+    "workflow", "run", "base-github-contributor-agent.yml", "--repo", repo,
+    "--ref", branch, "--field", "mode=validate"
+  ], { cwd: ROOT, encoding: "utf8", env: { ...process.env, GH_TOKEN: token } });
+  console.log("Dispatched isolated validation workflow for " + branch + ".");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
