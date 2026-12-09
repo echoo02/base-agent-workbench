@@ -1,0 +1,88 @@
+name: Base GitHub Contributor Agent
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run the contributor or validation phase
+        required: true
+        type: choice
+        options:
+          - contribute
+          - validate
+        default: contribute
+      issue_number:
+        description: Open issue number (required for contribute mode)
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - "examples/**"
+      - ".github/workflows/base-github-contributor-agent.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  contribute:
+    if: >-
+      (github.event_name == 'issues' && github.event.label.name == 'agent-ready') ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'contribute')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      issues: read
+      pull-requests: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Generate and open a contribution pull request
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: node examples/base-github-contributor-agent/index.mjs
+
+  validate:
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out pull request branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check whitespace errors
+        run: git diff --check origin/main...HEAD
+
+      - name: Run changed example tests
+        shell: bash
+        run: |
+          while IFS= read -r file; do
+            case "$file" in
+              examples/*/index.test.mjs) node --test "$file" ;;
+            esac
+          done < <(git diff --name-only origin/main...HEAD)

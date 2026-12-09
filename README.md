@@ -46,6 +46,7 @@ cd base-agent-workbench
 - [Base agent RPC request governor](examples/base-agent-rpc-request-governor/README.md) — cap concurrent outbound RPC work and bound queued tasks in a Node.js agent process.
 - [Base RPC endpoint health probe](examples/base-rpc-endpoint-health-probe/README.md) — verify Base chain identity, latest block access, and ordered RPC-provider fallback.
 - [Base agent RPC circuit breaker](examples/base-agent-rpc-circuit-breaker/README.md) — stop repeated calls to an unhealthy RPC provider and allow a controlled recovery probe.
+- [Base GitHub contributor agent](examples/base-github-contributor-agent/README.md) — turn agent-ready issues into reviewable pull requests with scoped generation and CI guardrails.
 
 ## Contributing
 
