@@ -80,19 +80,8 @@ jobs:
       - name: Run changed example tests
         shell: bash
         run: |
-          files="$(git diff --name-only origin/main...HEAD | grep -E '^examples/.+/index[.]test[.]mjs || true)"
-          if [ -z "$files" ]; then
-            echo "No example test files changed."
-            exit 0
-          fi
           while IFS= read -r file; do
-            node --test "$file"
-          done <<< "$files"
- || true)"
-          if [ -z "$files" ]; then
-            echo "No example test files changed."
-            exit 0
-          fi
-          while IFS= read -r file; do
-            node --test "$file"
-          done <<< "$files"
+            case "$file" in
+              examples/*/index.test.mjs) node --test "$file" ;;
+            esac
+          done < <(git diff --name-only origin/main...HEAD)
