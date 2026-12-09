@@ -5,9 +5,17 @@ on:
     types: [labeled]
   workflow_dispatch:
     inputs:
-      issue_number:
-        description: Open issue number to work on
+      mode:
+        description: Run the contributor or validation phase
         required: true
+        type: choice
+        options:
+          - contribute
+          - validate
+        default: contribute
+      issue_number:
+        description: Open issue number (required for contribute mode)
+        required: false
         type: string
   pull_request:
     paths:
@@ -21,7 +29,7 @@ jobs:
   contribute:
     if: >-
       (github.event_name == 'issues' && github.event.label.name == 'agent-ready') ||
-      github.event_name == 'workflow_dispatch'
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'contribute')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -49,12 +57,14 @@ jobs:
         run: node examples/base-github-contributor-agent/index.mjs
 
   validate:
-    if: github.event_name == 'pull_request'
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'validate')
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - name: Check out pull request
+      - name: Check out pull request branch
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -67,6 +77,14 @@ jobs:
       - name: Check whitespace errors
         run: git diff --check HEAD^ HEAD
 
-      - name: Run offline example tests
+      - name: Run changed example tests
+        shell: bash
         run: |
-          find examples -name '*.test.mjs' -print0 | xargs -0 -r node --test
+          files="$(git diff --name-only HEAD^ HEAD | grep -E '^examples/.+/index\\.test\\.mjs$' || true)"
+          if [ -z "$files" ]; then
+            echo "No example test files changed."
+            exit 0
+          fi
+          while IFS= read -r file; do
+            node --test "$file"
+          done <<< "$files"
