@@ -47,6 +47,7 @@ cd base-agent-workbench
 - [Base RPC endpoint health probe](examples/base-rpc-endpoint-health-probe/README.md) — verify Base chain identity, latest block access, and ordered RPC-provider fallback.
 - [Base agent RPC circuit breaker](examples/base-agent-rpc-circuit-breaker/README.md) — stop repeated calls to an unhealthy RPC provider and allow a controlled recovery probe.
 - [Base GitHub contributor agent](examples/base-github-contributor-agent/README.md) — turn agent-ready issues into reviewable pull requests with scoped generation and CI guardrails.
+- [Base agent spend budget guard](examples/base-agent-spend-budget-guard/README.md) — enforce per-agent spend caps with exact integer accounting and idempotent request tracking.
 
 ## Contributing
 

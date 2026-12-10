@@ -1,0 +1,22 @@
+name: Base Agent Spend Budget Guard Tests
+
+on:
+  pull_request:
+    paths:
+      - "examples/base-agent-spend-budget-guard/**"
+      - ".github/workflows/base-agent-spend-budget-guard.yml"
+  push:
+    branches: [main]
+    paths:
+      - "examples/base-agent-spend-budget-guard/**"
+      - ".github/workflows/base-agent-spend-budget-guard.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-agent-spend-budget-guard/index.test.mjs
