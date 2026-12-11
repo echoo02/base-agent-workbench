@@ -48,6 +48,7 @@ cd base-agent-workbench
 - [Base agent RPC circuit breaker](examples/base-agent-rpc-circuit-breaker/README.md) — stop repeated calls to an unhealthy RPC provider and allow a controlled recovery probe.
 - [Base GitHub contributor agent](examples/base-github-contributor-agent/README.md) — turn agent-ready issues into reviewable pull requests with scoped generation and CI guardrails.
 - [Base agent spend budget guard](examples/base-agent-spend-budget-guard/README.md) — enforce per-agent spend caps with exact integer accounting and idempotent request tracking.
+- [Base transaction finality monitor](examples/base-transaction-finality-monitor/README.md) — inspect transaction inclusion, canonical block hashes, and safe/finalized status using read-only RPC calls.
 
 ## Contributing
 
