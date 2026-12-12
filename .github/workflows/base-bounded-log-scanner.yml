@@ -1,0 +1,22 @@
+name: Base Bounded Log Scanner Tests
+
+on:
+  pull_request:
+    paths:
+      - "examples/base-bounded-log-scanner/**"
+      - ".github/workflows/base-bounded-log-scanner.yml"
+  push:
+    branches: [main]
+    paths:
+      - "examples/base-bounded-log-scanner/**"
+      - ".github/workflows/base-bounded-log-scanner.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-bounded-log-scanner/index.test.mjs
