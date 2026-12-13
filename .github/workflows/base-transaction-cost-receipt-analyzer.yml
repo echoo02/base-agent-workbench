@@ -1,0 +1,22 @@
+name: Base Transaction Cost Receipt Analyzer Tests
+
+on:
+  pull_request:
+    paths:
+      - "examples/base-transaction-cost-receipt-analyzer/**"
+      - ".github/workflows/base-transaction-cost-receipt-analyzer.yml"
+  push:
+    branches: [main]
+    paths:
+      - "examples/base-transaction-cost-receipt-analyzer/**"
+      - ".github/workflows/base-transaction-cost-receipt-analyzer.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-transaction-cost-receipt-analyzer/index.test.mjs

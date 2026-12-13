@@ -15,15 +15,15 @@ This repository is intended to help developers:
 
 Clone the repository:
 
-```bash
+\`\`\`bash
 git clone https://github.com/echoo02/base-agent-workbench.git
-```
+\`\`\`
 
 Move into the project:
 
-```bash
+\`\`\`bash
 cd base-agent-workbench
-```
+\`\`\`
 
 ## Guides
 
@@ -50,6 +50,7 @@ cd base-agent-workbench
 - [Base agent spend budget guard](examples/base-agent-spend-budget-guard/README.md) — enforce per-agent spend caps with exact integer accounting and idempotent request tracking.
 - [Base transaction finality monitor](examples/base-transaction-finality-monitor/README.md) — inspect transaction inclusion, canonical block hashes, and safe/finalized status using read-only RPC calls.
 - [Base bounded event log scanner](examples/base-bounded-log-scanner/README.md) — scan contract events over capped block ranges with address/topic filters and duplicate-log protection.
+- [Base transaction cost receipt analyzer](examples/base-transaction-cost-receipt-analyzer/README.md) — calculate actual L2 execution and receipt-reported L1 data fees after a Base transaction is mined.
 
 ## Contributing
 
