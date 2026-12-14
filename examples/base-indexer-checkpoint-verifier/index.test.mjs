@@ -5,7 +5,7 @@ import { createBaseCheckpointVerifier } from "./index.mjs";
 const HASH = "0x" + "a".repeat(64);
 const OTHER_HASH = "0x" + "b".repeat(64);
 
-function makeVerifier({ chainId = "0x2105", head = "0x20", block = null } = {}) {
+function makeVerifier({ chainId = "0x2105", head = "0x20", block = undefined } = {}) {
   const calls = [];
   const fetchImpl = async (_url, options) => {
     const request = JSON.parse(options.body);
@@ -13,9 +13,9 @@ function makeVerifier({ chainId = "0x2105", head = "0x20", block = null } = {}) 
     let result;
     if (request.method === "eth_chainId") result = chainId;
     else if (request.method === "eth_blockNumber") result = head;
-    else if (request.method === "eth_getBlockByNumber") result = block ?? {
+    else if (request.method === "eth_getBlockByNumber") result = block === undefined ? {
       number: request.params[0], hash: HASH,
-    };
+    } : block;
     return {
       ok: true,
       status: 200,
