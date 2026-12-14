@@ -51,6 +51,7 @@ cd base-agent-workbench
 - [Base transaction finality monitor](examples/base-transaction-finality-monitor/README.md) — inspect transaction inclusion, canonical block hashes, and safe/finalized status using read-only RPC calls.
 - [Base bounded event log scanner](examples/base-bounded-log-scanner/README.md) — scan contract events over capped block ranges with address/topic filters and duplicate-log protection.
 - [Base transaction cost receipt analyzer](examples/base-transaction-cost-receipt-analyzer/README.md) — calculate actual L2 execution and receipt-reported L1 data fees after a Base transaction is mined.
+- [Base indexer checkpoint verifier](examples/base-indexer-checkpoint-verifier/README.md) — verify persisted event-indexer block hashes and confirmation depth to detect reorgs before continuing scans.
 
 ## Contributing
 
