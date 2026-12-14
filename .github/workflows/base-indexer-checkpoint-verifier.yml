@@ -1,0 +1,22 @@
+name: Base Indexer Checkpoint Verifier Tests
+
+on:
+  pull_request:
+    paths:
+      - "examples/base-indexer-checkpoint-verifier/**"
+      - ".github/workflows/base-indexer-checkpoint-verifier.yml"
+  push:
+    branches: [main]
+    paths:
+      - "examples/base-indexer-checkpoint-verifier/**"
+      - ".github/workflows/base-indexer-checkpoint-verifier.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-indexer-checkpoint-verifier/index.test.mjs
