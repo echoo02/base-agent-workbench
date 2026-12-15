@@ -1,0 +1,22 @@
+name: Base USDC Payment Receipt Verifier Tests
+
+on:
+  pull_request:
+    paths:
+      - "examples/base-usdc-payment-receipt-verifier/**"
+      - ".github/workflows/base-usdc-payment-receipt-verifier.yml"
+  push:
+    branches: [main]
+    paths:
+      - "examples/base-usdc-payment-receipt-verifier/**"
+      - ".github/workflows/base-usdc-payment-receipt-verifier.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-usdc-payment-receipt-verifier/index.test.mjs
