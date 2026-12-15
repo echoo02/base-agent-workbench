@@ -52,6 +52,7 @@ cd base-agent-workbench
 - [Base bounded event log scanner](examples/base-bounded-log-scanner/README.md) — scan contract events over capped block ranges with address/topic filters and duplicate-log protection.
 - [Base transaction cost receipt analyzer](examples/base-transaction-cost-receipt-analyzer/README.md) — calculate actual L2 execution and receipt-reported L1 data fees after a Base transaction is mined.
 - [Base indexer checkpoint verifier](examples/base-indexer-checkpoint-verifier/README.md) — verify persisted event-indexer block hashes and confirmation depth to detect reorgs before continuing scans.
+- [Base USDC payment receipt verifier](examples/base-usdc-payment-receipt-verifier/README.md) — verify an exact ERC-20 payment against a canonical Base transaction receipt, token contract, recipient, amount, and confirmation depth.
 
 ## Contributing
 
