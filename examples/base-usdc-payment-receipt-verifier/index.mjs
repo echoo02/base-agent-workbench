@@ -110,6 +110,12 @@ export function createBaseUsdcPaymentReceiptVerifier({
       if (!receipt || typeof receipt !== "object" || Array.isArray(receipt)) {
         throw new TypeError("eth_getTransactionReceipt must return a receipt object or null");
       }
+      if (typeof receipt.transactionHash !== "string" || !HASH.test(receipt.transactionHash)) {
+        throw new TypeError("receipt.transactionHash must be a 32-byte hash");
+      }
+      if (receipt.transactionHash.toLowerCase() !== transactionHash.toLowerCase()) {
+        throw new Error("Receipt transaction hash does not match the requested transaction");
+      }
       if (typeof receipt.status !== "string" || !QUANTITY.test(receipt.status)) {
         throw new TypeError("receipt.status must be a hexadecimal JSON-RPC quantity");
       }
