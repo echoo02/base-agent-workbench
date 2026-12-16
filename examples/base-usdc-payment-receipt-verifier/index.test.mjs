@@ -23,7 +23,7 @@ function makeVerifier({ chainId = "0x2105", head = "0x20", receipt = undefined, 
     let result;
     if (request.method === "eth_chainId") result = chainId;
     else if (request.method === "eth_getTransactionReceipt") result = receipt === undefined ? {
-      status: "0x1",
+      transactionHash: TX_HASH, status: "0x1",
       blockNumber: "0x10",
       blockHash: BLOCK_HASH,
       logs: [transferLog()],
@@ -63,6 +63,17 @@ test("confirms the exact canonical ERC-20 payment after required depth", async (
   ]);
 });
 
+test("rejects a receipt returned for a different transaction hash", async () => {
+  const { verifier } = makeVerifier({ receipt: {
+    transactionHash: "0x" + "c".repeat(64),
+    status: "0x1",
+    blockNumber: "0x10",
+    blockHash: BLOCK_HASH,
+    logs: [transferLog()],
+  } });
+  await assert.rejects(verifier.verify(input), /transaction hash does not match/);
+});
+
 test("reports a transaction that has not been mined", async () => {
   const { verifier } = makeVerifier({ receipt: null });
   const result = await verifier.verify(input);
@@ -70,7 +81,7 @@ test("reports a transaction that has not been mined", async () => {
 });
 
 test("rejects a reverted transaction as a payment", async () => {
-  const { verifier } = makeVerifier({ receipt: { status: "0x0" } });
+  const { verifier } = makeVerifier({ receipt: { transactionHash: TX_HASH, status: "0x0" } });
   const result = await verifier.verify(input);
   assert.equal(result.status, "reverted");
 });
@@ -86,7 +97,7 @@ test("detects a receipt whose block hash is no longer canonical", async () => {
 
 test("does not accept a transfer from a different token contract", async () => {
   const { verifier } = makeVerifier({ receipt: {
-    status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
+    transactionHash: TX_HASH, status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
     logs: [transferLog({ token: "0x" + "4".repeat(40) })],
   } });
   const result = await verifier.verify(input);
@@ -96,7 +107,7 @@ test("does not accept a transfer from a different token contract", async () => {
 
 test("does not accept the wrong recipient or sender", async () => {
   const { verifier } = makeVerifier({ receipt: {
-    status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
+    transactionHash: TX_HASH, status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
     logs: [transferLog({ to: "0x" + "5".repeat(40) })],
   } });
   assert.equal((await verifier.verify(input)).status, "payment_mismatch");
@@ -104,7 +115,7 @@ test("does not accept the wrong recipient or sender", async () => {
 
 test("sums matching transfer logs using exact integer arithmetic", async () => {
   const { verifier } = makeVerifier({ receipt: {
-    status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
+    transactionHash: TX_HASH, status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
     logs: [transferLog({ amount: 1000000n }), transferLog({ amount: 1500000n })],
   } });
   const result = await verifier.verify(input);
@@ -114,7 +125,7 @@ test("sums matching transfer logs using exact integer arithmetic", async () => {
 
 test("reports a payment mismatch when the transferred amount is too small", async () => {
   const { verifier } = makeVerifier({ receipt: {
-    status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
+    transactionHash: TX_HASH, status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
     logs: [transferLog({ amount: 2499999n })],
   } });
   assert.equal((await verifier.verify(input)).status, "payment_mismatch");
@@ -139,7 +150,7 @@ test("validates payment inputs and configuration", async () => {
 
 test("rejects malformed matching Transfer log data", async () => {
   const { verifier } = makeVerifier({ receipt: {
-    status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
+    transactionHash: TX_HASH, status: "0x1", blockNumber: "0x10", blockHash: BLOCK_HASH,
     logs: [{ ...transferLog(), data: "0x12" }],
   } });
   await assert.rejects(verifier.verify(input), /Transfer.data/);
