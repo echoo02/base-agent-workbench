@@ -57,6 +57,24 @@ test("reports finalized when the finalized head includes the receipt block", asy
   assert.equal(result.status, "finalized");
   assert.equal(result.finalized, true);
   assert.equal(result.transactionSucceeded, true);
+  assert.equal(result.executionStatus, "succeeded");
+});
+
+test("keeps finality separate from reverted execution status", async () => {
+  const result = await makeMonitor({
+    receipt: { ...receiptAt(), status: "0x0" },
+    safe: "0x10",
+    finalized: "0xf",
+  }).inspectTransaction(TX);
+  assert.equal(result.status, "finalized");
+  assert.equal(result.executionStatus, "reverted");
+  assert.equal(result.transactionSucceeded, false);
+  assert.equal(result.receiptStatus, "0x0");
+});
+
+test("rejects receipt status values outside the EIP-658 success domain", async () => {
+  const monitor = makeMonitor({ receipt: { ...receiptAt(), status: "0x2" } });
+  await assert.rejects(() => monitor.inspectTransaction(TX), /receipt.status/);
 });
 
 test("detects a receipt whose block hash is no longer canonical", async () => {
