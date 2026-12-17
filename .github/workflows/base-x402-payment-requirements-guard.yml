@@ -1,0 +1,22 @@
+name: Base x402 Payment Requirements Guard Tests
+
+on:
+  pull_request:
+    paths:
+      - "examples/base-x402-payment-requirements-guard/**"
+      - ".github/workflows/base-x402-payment-requirements-guard.yml"
+  push:
+    branches: [main]
+    paths:
+      - "examples/base-x402-payment-requirements-guard/**"
+      - ".github/workflows/base-x402-payment-requirements-guard.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-x402-payment-requirements-guard/index.test.mjs
