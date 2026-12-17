@@ -15,15 +15,15 @@ This repository is intended to help developers:
 
 Clone the repository:
 
-\`\`\`bash
+```bash
 git clone https://github.com/echoo02/base-agent-workbench.git
-\`\`\`
+```
 
 Move into the project:
 
-\`\`\`bash
+```bash
 cd base-agent-workbench
-\`\`\`
+```
 
 ## Guides
 
@@ -53,6 +53,7 @@ cd base-agent-workbench
 - [Base transaction cost receipt analyzer](examples/base-transaction-cost-receipt-analyzer/README.md) — calculate actual L2 execution and receipt-reported L1 data fees after a Base transaction is mined.
 - [Base indexer checkpoint verifier](examples/base-indexer-checkpoint-verifier/README.md) — verify persisted event-indexer block hashes and confirmation depth to detect reorgs before continuing scans.
 - [Base USDC payment receipt verifier](examples/base-usdc-payment-receipt-verifier/README.md) — verify an exact ERC-20 payment against a canonical Base transaction receipt, token contract, recipient, amount, and confirmation depth.
+- [Base x402 payment requirements guard](examples/base-x402-payment-requirements-guard/README.md) — inspect x402 v2 payment options and enforce Base network, token allowlist, amount, and timeout policies before an agent authorizes payment.
 
 ## Contributing
 
