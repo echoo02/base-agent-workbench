@@ -54,6 +54,7 @@ cd base-agent-workbench
 - [Base indexer checkpoint verifier](examples/base-indexer-checkpoint-verifier/README.md) — verify persisted event-indexer block hashes and confirmation depth to detect reorgs before continuing scans.
 - [Base USDC payment receipt verifier](examples/base-usdc-payment-receipt-verifier/README.md) — verify an exact ERC-20 payment against a canonical Base transaction receipt, token contract, recipient, amount, and confirmation depth.
 - [Base x402 payment requirements guard](examples/base-x402-payment-requirements-guard/README.md) — inspect x402 v2 payment options and enforce Base network, token allowlist, amount, and timeout policies before an agent authorizes payment.
+- [Base x402 clearing offer guard](examples/base-x402-clearing-offer-guard/README.md) — validate Base Sepolia clearing offers and enforce exact micro-dollar price ceilings before an agent selects a pay-per-use service.
 
 ## Contributing
 
