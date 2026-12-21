@@ -55,6 +55,7 @@ cd base-agent-workbench
 - [Base USDC payment receipt verifier](examples/base-usdc-payment-receipt-verifier/README.md) — verify an exact ERC-20 payment against a canonical Base transaction receipt, token contract, recipient, amount, and confirmation depth.
 - [Base x402 payment requirements guard](examples/base-x402-payment-requirements-guard/README.md) — inspect x402 v2 payment options and enforce Base network, token allowlist, amount, and timeout policies before an agent authorizes payment.
 - [Base x402 clearing offer guard](examples/base-x402-clearing-offer-guard/README.md) — validate Base Sepolia clearing offers and enforce exact micro-dollar price ceilings before an agent selects a pay-per-use service.
+- [Base persistent agent spend ledger](examples/base-persistent-spend-ledger/README.md) — persist per-agent spend budgets and idempotency records across process restarts with a single-process JSONL ledger.
 
 ## Contributing
 
