@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createPersistentSpendLedger } from "./index.mjs";
@@ -51,7 +51,6 @@ test("keeps agent and time-window accounting isolated", t => {
 
 test("fails closed on malformed persisted records", t => {
   const env = setup(); t.after(env.cleanup);
-  const { writeFileSync } = await import("node:fs");
   writeFileSync(env.filePath, '{"version":1,"broken":true}\n');
   assert.throws(() => env.create(), /Invalid ledger record/);
 });
