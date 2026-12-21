@@ -1,0 +1,21 @@
+name: Base Persistent Spend Ledger
+
+on:
+  push:
+    paths:
+      - "examples/base-persistent-spend-ledger/**"
+      - ".github/workflows/base-persistent-spend-ledger.yml"
+  pull_request:
+    paths:
+      - "examples/base-persistent-spend-ledger/**"
+      - ".github/workflows/base-persistent-spend-ledger.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-persistent-spend-ledger/index.test.mjs
