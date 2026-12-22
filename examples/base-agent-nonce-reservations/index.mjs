@@ -58,7 +58,11 @@ export function createNonceReservationManager({ leaseMs = 60_000, now = Date.now
       if (active.some(item => item.nonce < nonce)) {
         throw new Error("pendingNonce would invalidate an active reservation");
       }
-      state.nextNonce = nonce;
+      const submittedFloor = state.reservations.values().reduce(
+        (floor, item) => item.status === "submitted" ? Math.max(floor, item.nonce + 1) : floor,
+        nonce,
+      );
+      state.nextNonce = Math.max(nonce, submittedFloor);
       return snapshot(account);
     },
 
