@@ -1,0 +1,21 @@
+name: Base RPC Quantity Codec
+
+on:
+  push:
+    paths:
+      - "examples/base-rpc-quantity-codec/**"
+      - ".github/workflows/base-rpc-quantity-codec.yml"
+  pull_request:
+    paths:
+      - "examples/base-rpc-quantity-codec/**"
+      - ".github/workflows/base-rpc-quantity-codec.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-rpc-quantity-codec/index.test.mjs
