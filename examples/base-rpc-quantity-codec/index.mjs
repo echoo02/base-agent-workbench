@@ -28,6 +28,9 @@ export function formatRpcQuantity(value, { maxBits = 256 } = {}) {
   return `0x${value.toString(16)}`;
 }
 
-export function normalizeRpcQuantity(value, options) {
-  return formatRpcQuantity(parseRpcQuantity(value, options), options);
+export function normalizeRpcQuantity(value, options = {}) {
+  if (typeof value !== "string" || !/^0x[0-9a-f]+$/i.test(value)) {
+    throw new TypeError("RPC quantity must be a 0x-prefixed hexadecimal string");
+  }
+  return formatRpcQuantity(BigInt(value), options);
 }
