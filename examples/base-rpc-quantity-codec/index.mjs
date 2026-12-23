@@ -1,4 +1,4 @@
-const QUANTITY_PATTERN = /^0x(?:0|[1-9a-f][0-9a-f]*)$/i;
+const QUANTITY_PATTERN = /^0x(?:0|[1-9a-fA-F][0-9a-fA-F]*)$/;
 
 export function parseRpcQuantity(value, { maxBits = 256 } = {}) {
   if (typeof value !== "string" || !QUANTITY_PATTERN.test(value)) {
@@ -29,7 +29,7 @@ export function formatRpcQuantity(value, { maxBits = 256 } = {}) {
 }
 
 export function normalizeRpcQuantity(value, options = {}) {
-  if (typeof value !== "string" || !/^0x[0-9a-f]+$/i.test(value)) {
+  if (typeof value !== "string" || !/^0x[0-9a-fA-F]+$/.test(value)) {
     throw new TypeError("RPC quantity must be a 0x-prefixed hexadecimal string");
   }
   return formatRpcQuantity(BigInt(value), options);
