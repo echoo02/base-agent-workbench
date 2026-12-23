@@ -58,6 +58,8 @@ cd base-agent-workbench
 - [Base persistent agent spend ledger](examples/base-persistent-spend-ledger/README.md) — persist per-agent spend budgets and idempotency records across process restarts with a single-process JSONL ledger.
 - [Base agent nonce reservations](examples/base-agent-nonce-reservations/README.md) — coordinate unique pending nonces across concurrent transaction tasks in one agent process.
 
+- [Base RPC quantity codec](examples/base-rpc-quantity-codec/README.md) — parse, format, and normalize canonical hexadecimal JSON-RPC QUANTITY values with integer-safe handling.
+
 ## Contributing
 
 Contributions are welcome.
