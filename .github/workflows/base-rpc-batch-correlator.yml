@@ -1,0 +1,21 @@
+name: Base RPC Batch Correlator
+
+on:
+  push:
+    paths:
+      - "examples/base-rpc-batch-correlator/**"
+      - ".github/workflows/base-rpc-batch-correlator.yml"
+  pull_request:
+    paths:
+      - "examples/base-rpc-batch-correlator/**"
+      - ".github/workflows/base-rpc-batch-correlator.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-rpc-batch-correlator/index.test.mjs

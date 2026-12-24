@@ -57,8 +57,8 @@ cd base-agent-workbench
 - [Base x402 clearing offer guard](examples/base-x402-clearing-offer-guard/README.md) — validate Base Sepolia clearing offers and enforce exact micro-dollar price ceilings before an agent selects a pay-per-use service.
 - [Base persistent agent spend ledger](examples/base-persistent-spend-ledger/README.md) — persist per-agent spend budgets and idempotency records across process restarts with a single-process JSONL ledger.
 - [Base agent nonce reservations](examples/base-agent-nonce-reservations/README.md) — coordinate unique pending nonces across concurrent transaction tasks in one agent process.
-
 - [Base RPC quantity codec](examples/base-rpc-quantity-codec/README.md) — parse, format, and normalize canonical hexadecimal JSON-RPC QUANTITY values with integer-safe handling.
+- [Base RPC batch correlator](examples/base-rpc-batch-correlator/README.md) — match batched JSON-RPC responses to request IDs, restore request order, and detect missing or duplicate responses.
 
 ## Contributing
 
