@@ -59,6 +59,7 @@ cd base-agent-workbench
 - [Base agent nonce reservations](examples/base-agent-nonce-reservations/README.md) — coordinate unique pending nonces across concurrent transaction tasks in one agent process.
 - [Base RPC quantity codec](examples/base-rpc-quantity-codec/README.md) — parse, format, and normalize canonical hexadecimal JSON-RPC QUANTITY values with integer-safe handling.
 - [Base RPC batch correlator](examples/base-rpc-batch-correlator/README.md) — match batched JSON-RPC responses to request IDs, restore request order, and detect missing or duplicate responses.
+- [Base token amount codec](examples/base-token-amount-codec/README.md) — convert human-readable ERC-20 amounts to integer base units without floating-point precision loss.
 
 ## Contributing
 

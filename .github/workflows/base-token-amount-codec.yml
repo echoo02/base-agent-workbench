@@ -1,0 +1,21 @@
+name: Base Token Amount Codec
+
+on:
+  push:
+    paths:
+      - "examples/base-token-amount-codec/**"
+      - ".github/workflows/base-token-amount-codec.yml"
+  pull_request:
+    paths:
+      - "examples/base-token-amount-codec/**"
+      - ".github/workflows/base-token-amount-codec.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-token-amount-codec/index.test.mjs
