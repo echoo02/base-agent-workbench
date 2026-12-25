@@ -52,6 +52,6 @@ test("rejects invalid formatting options", () => {
 
 test("round-trips representative token amounts", () => {
   for (const [amount, decimals] of [["123.456", 6], ["0.00000001", 8], ["9", 0], ["1000000.000001", 6]]) {
-    assert.equal(formatTokenAmount(parseTokenAmount(amount, decimals), decimals), amount.replace(/(?:\.0+|(?<=\.[0-9]*?)0+)$/, "").replace(/\.$/, ""));
+    assert.equal(formatTokenAmount(parseTokenAmount(amount, decimals), decimals), amount);
   }
 });
