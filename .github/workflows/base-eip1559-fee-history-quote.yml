@@ -1,0 +1,21 @@
+name: Base EIP-1559 fee history quote
+
+on:
+  push:
+    paths:
+      - 'examples/base-eip1559-fee-history-quote/**'
+      - '.github/workflows/base-eip1559-fee-history-quote.yml'
+  pull_request:
+    paths:
+      - 'examples/base-eip1559-fee-history-quote/**'
+      - '.github/workflows/base-eip1559-fee-history-quote.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-eip1559-fee-history-quote/index.test.mjs
