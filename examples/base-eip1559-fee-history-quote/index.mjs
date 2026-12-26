@@ -86,9 +86,10 @@ export async function quoteBaseEip1559Fees({
   });
   const nextBaseFee = baseFees[baseFees.length - 1];
   const observedPriorityFee = median(rewards);
-  const suggestedPriorityFee = maxPriorityFeePerGasWei === undefined
-    ? scaleUp(observedPriorityFee, priorityFeeMultiplierBps)
-    : (observedPriorityFee < maxPriorityFeePerGasWei ? observedPriorityFee : maxPriorityFeePerGasWei);
+  const scaledPriorityFee = scaleUp(observedPriorityFee, priorityFeeMultiplierBps);
+  const suggestedPriorityFee = maxPriorityFeePerGasWei === undefined || scaledPriorityFee <= maxPriorityFeePerGasWei
+    ? scaledPriorityFee
+    : maxPriorityFeePerGasWei;
   const maxFeePerGas = scaleUp(nextBaseFee, baseFeeMultiplierBps) + suggestedPriorityFee;
 
   return {
