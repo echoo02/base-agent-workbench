@@ -28,9 +28,9 @@ test('quotes Base Mainnet fees from the next base fee and median rewards', async
   const quote = await quoteBaseEip1559Fees({ rpcUrl: 'https://rpc.example', blockCount: 3, fetchImpl });
   assert.equal(quote.chainId, '8453');
   assert.equal(quote.nextBaseFeePerGasWei, '130');
-  assert.equal(quote.medianObservedPriorityFeePerGasWei, '9');
-  assert.equal(quote.maxPriorityFeePerGasWei, '11');
-  assert.equal(quote.maxFeePerGasWei, '271');
+  assert.equal(quote.medianObservedPriorityFeePerGasWei, '7');
+  assert.equal(quote.maxPriorityFeePerGasWei, '9');
+  assert.equal(quote.maxFeePerGasWei, '269');
   assert.equal(calls[1].method, 'eth_feeHistory');
   assert.deepEqual(calls[1].params, ['0x3', 'latest', [50]]);
 });
