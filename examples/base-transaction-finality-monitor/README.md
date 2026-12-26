@@ -28,6 +28,8 @@ It verifies the RPC chain ID, reads the transaction receipt, compares the receip
 - finalized: the canonical receipt block is at or below the endpoint's finalized head.
 - reorged: the block currently returned at the receipt height has a different hash.
 
+Execution is reported independently from finality through `executionStatus` (`succeeded` or `reverted`) and `transactionSucceeded`. A reverted transaction can still be included, safe, or finalized: finality describes the block, not whether the transaction call succeeded. Pending transactions return `null` for execution status. Invalid receipt status values are rejected.
+
 The result includes the decimal chain ID, receipt block number, confirmation count, receipt status, and whether the endpoint supports each finality tag. Confirmation counts and block numbers are decimal strings to avoid precision loss.
 
 ## API
@@ -46,5 +48,5 @@ The result includes the decimal chain ID, receipt block number, confirmation cou
 - This utility is read-only. It does not access wallets or private keys, sign transactions, or broadcast transactions.
 - Support for safe and finalized block tags depends on the RPC endpoint. Unsupported tags produce null finality values; they are not treated as false.
 - The result is a point-in-time RPC observation, not a guarantee that a transaction cannot be reorganized later. Applications should re-check before high-value settlement decisions and apply their own confirmation policy.
-- A finalized transaction can still have a reverted execution. Check transactionSucceeded / receiptStatus separately from finality.
+- Finality and execution outcome are independent. Check `executionStatus` / `transactionSucceeded` before treating a finalized transaction as a successful operation.
 - RPC providers may differ in availability, rate limits, and tag support. Use a trusted Base RPC endpoint.
