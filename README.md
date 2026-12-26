@@ -61,6 +61,8 @@ cd base-agent-workbench
 - [Base RPC batch correlator](examples/base-rpc-batch-correlator/README.md) — match batched JSON-RPC responses to request IDs, restore request order, and detect missing or duplicate responses.
 - [Base token amount codec](examples/base-token-amount-codec/README.md) — convert human-readable ERC-20 amounts to integer base units without floating-point precision loss.
 
+- [Base EIP-1559 fee history quote](examples/base-eip1559-fee-history-quote/README.md) — build an advisory max-fee quote from recent Base fee history using integer-safe median priority-fee sampling.
+
 ## Contributing
 
 Contributions are welcome.
