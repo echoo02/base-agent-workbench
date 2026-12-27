@@ -1,0 +1,21 @@
+name: Base RPC read retry policy
+
+on:
+  push:
+    paths:
+      - 'examples/base-rpc-read-retry-policy/**'
+      - '.github/workflows/base-rpc-read-retry-policy.yml'
+  pull_request:
+    paths:
+      - 'examples/base-rpc-read-retry-policy/**'
+      - '.github/workflows/base-rpc-read-retry-policy.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test examples/base-rpc-read-retry-policy/index.test.mjs
