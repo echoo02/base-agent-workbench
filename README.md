@@ -64,6 +64,7 @@ cd base-agent-workbench
 - [Base EIP-1559 fee history quote](examples/base-eip1559-fee-history-quote/README.md) — build an advisory max-fee quote from recent Base fee history using integer-safe median priority-fee sampling.
 
 - [Base RPC read retry policy](examples/base-rpc-read-retry-policy/README.md) — retry transient Base JSON-RPC provider failures with bounded backoff, Retry-After support, and a read-only method allowlist.
+- [Base pinned RPC read cache](examples/base-pinned-rpc-read-cache/README.md) — cache selected read-only RPC results at explicit Base block references with TTL and bounded LRU eviction.
 
 ## Contributing
 
