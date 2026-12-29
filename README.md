@@ -65,6 +65,7 @@ cd base-agent-workbench
 
 - [Base RPC read retry policy](examples/base-rpc-read-retry-policy/README.md) — retry transient Base JSON-RPC provider failures with bounded backoff, Retry-After support, and a read-only method allowlist.
 - [Base pinned RPC read cache](examples/base-pinned-rpc-read-cache/README.md) — cache selected read-only RPC results at explicit Base block references with TTL and bounded LRU eviction.
+- [Base RPC provider quorum checker](examples/base-rpc-provider-quorum-check/README.md) — compare chain identity and a shared block hash across independent RPC providers before trusting a read.
 
 ## Contributing
 
