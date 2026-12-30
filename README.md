@@ -67,6 +67,8 @@ cd base-agent-workbench
 - [Base pinned RPC read cache](examples/base-pinned-rpc-read-cache/README.md) — cache selected read-only RPC results at explicit Base block references with TTL and bounded LRU eviction.
 - [Base RPC provider quorum checker](examples/base-rpc-provider-quorum-check/README.md) — compare chain identity and a shared block hash across independent RPC providers before trusting a read.
 
+- [Base agent transaction policy guard](examples/base-agent-transaction-policy-guard/README.md) — enforce explicit sender, recipient, calldata-selector, native-value, and gas-limit rules before an agent requests transaction authorization.
+
 ## Contributing
 
 Contributions are welcome.
