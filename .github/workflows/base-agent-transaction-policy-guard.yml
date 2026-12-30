@@ -1,0 +1,22 @@
+name: Base Agent Transaction Policy Guard Tests
+
+on:
+  push:
+    paths:
+      - 'examples/base-agent-transaction-policy-guard/**'
+      - '.github/workflows/base-agent-transaction-policy-guard.yml'
+  pull_request:
+    paths:
+      - 'examples/base-agent-transaction-policy-guard/**'
+      - '.github/workflows/base-agent-transaction-policy-guard.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test examples/base-agent-transaction-policy-guard/index.test.mjs
