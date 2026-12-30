@@ -105,10 +105,15 @@ export function createFinalityMonitor({
           blockNumber: null, confirmations: 0, canonical: null,
           safe: null, finalized: null, safeTagSupported: null,
           finalizedTagSupported: null, receiptStatus: null,
+          executionStatus: null, transactionSucceeded: null,
         };
       }
       if (!receipt || typeof receipt !== "object" || Array.isArray(receipt)) {
         throw new TypeError("transaction receipt must be an object or null");
+      }
+      const receiptStatus = parseQuantity(receipt.status, "receipt.status");
+      if (receiptStatus !== 0n && receiptStatus !== 1n) {
+        throw new TypeError("receipt.status must be 0x0 (reverted) or 0x1 (succeeded)");
       }
       const receiptBlock = parseQuantity(receipt.blockNumber, "receipt.blockNumber");
       if (typeof receipt.blockHash !== "string" || !TX_HASH.test(receipt.blockHash)) {
@@ -141,8 +146,9 @@ export function createFinalityMonitor({
         finalizedTagSupported: finalizedHead.supported,
         safeTagError: safeHead.reason,
         finalizedTagError: finalizedHead.reason,
-        receiptStatus: receipt.status ?? null,
-        transactionSucceeded: receipt.status === "0x1",
+        receiptStatus: "0x" + receiptStatus.toString(16),
+        executionStatus: receiptStatus === 1n ? "succeeded" : "reverted",
+        transactionSucceeded: receiptStatus === 1n,
       };
     },
   });
