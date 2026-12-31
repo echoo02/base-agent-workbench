@@ -69,6 +69,8 @@ cd base-agent-workbench
 
 - [Base agent transaction policy guard](examples/base-agent-transaction-policy-guard/README.md) — enforce explicit sender, recipient, calldata-selector, native-value, and gas-limit rules before an agent requests transaction authorization.
 
+- [Base contract runtime code verifier](examples/base-contract-runtime-code-verifier/README.md) — compare deployed Base contract bytecode with a trusted SHA-256 fingerprint before an agent interacts with it.
+
 ## Contributing
 
 Contributions are welcome.
