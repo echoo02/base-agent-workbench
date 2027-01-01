@@ -1,0 +1,23 @@
+name: Base ERC-20 batch payout planner
+
+on:
+  push:
+    paths:
+      - "examples/base-erc20-batch-payout-planner/**"
+      - "examples/base-erc20-transfer-calldata/index.mjs"
+      - ".github/workflows/base-erc20-batch-payout-planner.yml"
+  pull_request:
+    paths:
+      - "examples/base-erc20-batch-payout-planner/**"
+      - "examples/base-erc20-transfer-calldata/index.mjs"
+      - ".github/workflows/base-erc20-batch-payout-planner.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test examples/base-erc20-batch-payout-planner/index.test.mjs
