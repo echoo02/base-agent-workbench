@@ -72,6 +72,7 @@ cd base-agent-workbench
 - [Base contract runtime code verifier](examples/base-contract-runtime-code-verifier/README.md) — compare deployed Base contract bytecode with a trusted SHA-256 fingerprint before an agent interacts with it.
 
 - [Base ERC-20 batch payout planner](examples/base-erc20-batch-payout-planner/README.md) — prepare bounded unsigned ERC-20 payout batches with duplicate-recipient protection and exact aggregate amount limits.
+- [Base ERC-20 transfer log decoder](examples/base-erc20-transfer-log-decoder/README.md) — decode standard Base token transfer events with exact amounts, address filters, duplicate protection, and removed-log status.
 
 ## Contributing
 
